@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRONTLINES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MAIN MENU -->
+<div id="screenMenu" class="screen">
+  <div class="menu-bg"></div>
+  <div class="menu-box">
+    <h1 class="title">FRONTLINES</h1>
+    <p class="subtitle">REAL-TIME TERRITORIAL WARFARE &bull; EARTH MAP &bull; P2P MULTIPLAYER</p>
+    <label class="lbl">COMMANDER NAME</label>
+    <input id="nameInput" class="pxinput" maxlength="16" value="Commander" autocomplete="off">
+    <div class="flex flex-col gap-3 mt-5">
+      <button id="btnCreate" class="pxbtn big">&#9654; CREATE LOBBY</button>
+      <div class="flex gap-2">
+        <input id="joinInput" class="pxinput grow" maxlength="8" placeholder="INVITE CODE" autocomplete="off">
+        <button id="btnJoin" class="pxbtn">JOIN</button>
+      </div>
+      <div id="menuMsg" class="msg"></div>
+    </div>
+    <p class="hint">Left-click: attack &bull; Right-click / Ctrl+click: radial menu &bull; Drag: pan &bull; Wheel: zoom<br>1-9: build &bull; 0: warship &bull; B/H/X: Atom/Hydrogen/Doomsday &bull; P: paradrop &bull; T: boat<br>Q/E: attack % &bull; U: upgrade &bull; WASD/Arrows: pan &bull; Esc: cancel</p>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="screenLobby" class="screen hidden">
+  <div class="menu-bg"></div>
+  <div class="lobby-wrap">
+    <div class="lobby-head">
+      <h2 class="title small">FRONTLINES LOBBY</h2>
+      <div class="invite">
+        <span class="lbl">INVITE CODE</span>
+        <span id="inviteCode" class="code">...</span>
+        <button id="btnCopy" class="pxbtn sm">COPY</button>
+      </div>
+    </div>
+    <div class="lobby-body">
+      <div class="panel lobby-settings" id="lobbySettings"></div>
+      <div class="panel lobby-players">
+        <div class="lbl">PLAYERS</div>
+        <ul id="playerList"></ul>
+        <div id="lobbyMsg" class="msg"></div>
+        <button id="btnStart" class="pxbtn big">&#9654; START GAME</button>
+        <button id="btnBack" class="pxbtn sm danger">LEAVE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="screenGame" class="hidden">
+  <canvas id="gameCanvas"></canvas>
+  <div id="hud"></div>
+  <div id="toasts"></div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
